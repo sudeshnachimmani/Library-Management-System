@@ -1,71 +1,173 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Students</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        table{
-            border-collapse:collapse;
-            width:90%;
-            margin:auto;
-        }
+    <title>Manage Students | LibraryHub</title>
 
-        th,td{
-            border:1px solid black;
-            padding:10px;
-            text-align:center;
-        }
-
-        h1{
-            text-align:center;
-        }
-    </style>
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
 </head>
-<body>
-<h1>Student Details</h1>
 
-<form method="GET" action="/students">
-    <input type="text" name="query" placeholder="Search student">
-    <button type="submit">Search</button>
-    <a href="/students">Show All</a>
-</form>
+<body class="dashboard-page">
 
-<br>
+    <aside class="sidebar">
 
-<table border="1">
-    <tr>
-        <th>ID</th>
-        <th>Name</th>
-        <th>Roll No</th>
-        <th>Department</th>
-        <th>Year</th>
-        <th>Phone</th>
-        <th>Edit</th>
-        <th>Delete</th>
-    </tr>
+        <div class="sidebar-logo">Library<span>Hub.</span></div>
 
-    {% for student in students %}
-    <tr>
-        <td>{{ student[0] }}</td>
-        <td>{{ student[1] }}</td>
-        <td>{{ student[2] }}</td>
-        <td>{{ student[3] }}</td>
-        <td>{{ student[4] }}</td>
-        <td>{{ student[5] }}</td>
+        <p class="sidebar-label">MAIN MENU</p>
 
-        <td><a href="/edit_student/{{ student[0] }}">Edit</a></td>
-        <td><a href="{{ url_for('delete_student', id=student[0]) }}"
-   class="btn btn-danger">Delete</a></td>
-    </tr>
-    {% endfor %}
-</table>
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('books') }}">Manage Books</a>
+            <a href="{{ url_for('add_book') }}">Add Book</a>
+            <a href="{{ url_for('students') }}" class="active">Manage Students</a>
+            <a href="{{ url_for('add_student') }}">Add Student</a>
+            <a href="{{ url_for('issue_book') }}">Issue Book</a>
+            <a href="{{ url_for('return_book') }}">Return Book</a>
+        </nav>
 
-<br>
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('logout') }}" class="logout-link">Logout</a>
+        </div>
 
-<a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
-    Back to Dashboard
-</a>
+    </aside>
 
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+            <div>
+                <p class="dashboard-subtitle">LIBRARY MANAGEMENT</p>
+                <h1>Manage Students</h1>
+            </div>
+
+            <a href="{{ url_for('add_student') }}" class="books-add-btn">
+                + Add New Student
+            </a>
+        </header>
+
+        <section class="books-section">
+
+            <div class="books-heading">
+                <div>
+                    <h2>Student Records</h2>
+                    <p>View, search and manage registered students.</p>
+                </div>
+
+                <span class="books-count">
+                    {{ students|length }} Students
+                </span>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="alert-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="GET" action="{{ url_for('students') }}" class="books-search">
+
+                <input
+                    type="text"
+                    name="query"
+                    placeholder="Search by student name, roll number or department..."
+                    value="{{ request.args.get('query', '') }}"
+                >
+
+                <button type="submit">Search</button>
+
+                <a href="{{ url_for('students') }}">Clear</a>
+
+            </form>
+
+            <div class="table-container">
+
+                <table class="books-table">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Student Name</th>
+                            <th>Roll Number</th>
+                            <th>Department</th>
+                            <th>Year</th>
+                            <th>Phone</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for student in students %}
+
+                        <tr>
+                            <td>{{ student[0] }}</td>
+
+                            <td class="book-name">
+                                {{ student[1] }}
+                            </td>
+
+                            <td>{{ student[2] }}</td>
+
+                            <td>
+                                <span class="category-badge">
+                                    {{ student[3] }}
+                                </span>
+                            </td>
+
+                            <td>{{ student[4] }}</td>
+
+                            <td>{{ student[5] }}</td>
+
+                            <td class="book-actions">
+
+                                <a
+                                    href="{{ url_for('edit_student', id=student[0]) }}"
+                                    class="edit-btn"
+                                >
+                                    Edit
+                                </a>
+
+                                <a
+                                    href="{{ url_for('delete_student', id=student[0]) }}"
+                                    class="delete-btn"
+                                    onclick="return confirm('Are you sure you want to delete {{ student[1]|e }}?');"
+                                >
+                                    Delete
+                                </a>
+
+                            </td>
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="7" class="empty-books">
+                                No students found.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            LibraryHub © 2026. All rights reserved.
+        </footer>
+
+    </main>
 
 </body>
 </html>

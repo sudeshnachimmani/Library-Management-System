@@ -1,94 +1,136 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Books</title>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manage Books | LibraryHub</title>
 
-    <style>
-        table{
-            border-collapse:collapse;
-            width:80%;
-            margin:auto;
-        }
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
 
-        th,td{
-            border:1px solid black;
-            padding:10px;
-            text-align:center;
-        }
+  <body class="dashboard-page">
+    <aside class="sidebar">
+      <div class="sidebar-logo">Library<span>Hub.</span></div>
 
-        h1{
-            text-align:center;
-        }
+      <p class="sidebar-label">MAIN MENU</p>
 
-        a{
-            text-decoration:none;
-            font-size:18px;
-        }
-    </style>
+      <nav class="sidebar-nav">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('books') }}" class="active">Manage Books</a>
+        <a href="{{ url_for('add_book') }}">Add Book</a>
+        <a href="{{ url_for('students') }}">Manage Students</a>
+        <a href="{{ url_for('add_student') }}">Add Student</a>
+        <a href="{{ url_for('issue_book') }}">Issue Book</a>
+        <a href="{{ url_for('return_book') }}">Return Book</a>
+      </nav>
 
-</head>
-<body>
+      <div class="sidebar-bottom">
+        <a href="{{ url_for('logout') }}" class="logout-link">Logout</a>
+      </div>
+    </aside>
 
-<h1>Library Books</h1>
-<form method="GET" action="/books">
+    <main class="dashboard-main">
+      <header class="dashboard-header">
+        <div>
+          <p class="dashboard-subtitle">LIBRARY MANAGEMENT</p>
+          <h1>Manage Books</h1>
+        </div>
 
-    <input
-        type="text"
-        name="search"
-        placeholder="Search by Book, Author or Category"
-        value="{{ search if search else '' }}">
+        <a href="{{ url_for('add_book') }}" class="books-add-btn">
+          + Add New Book
+        </a>
+      </header>
 
-    <button type="submit">Search</button>
+      <section class="books-section">
+        <div class="books-heading">
+          <div>
+            <h2>Library Collection</h2>
+            <p>View, search and manage your books.</p>
+          </div>
 
-    <a href="/books">Clear</a>
+          <span class="books-count"> {{ books|length }} Books </span>
+        </div>
 
-</form>
+        {% with messages = get_flashed_messages(with_categories=true) %} {% for
+        category, message in messages %}
+        <div class="alert-message {{ category }}">{{ message }}</div>
+        {% endfor %} {% endwith %}
 
-<br>
+        <form method="GET" action="{{ url_for('books') }}" class="books-search">
+          <input
+            type="text"
+            name="search"
+            placeholder="Search by book name, author or category..."
+            value="{{ search if search else '' }}"
+          />
 
-<table>
+          <button type="submit">Search</button>
 
-<tr>
-    <th>ID</th>
-    <th>Book Name</th>
-    <th>Author</th>
-    <th>Category</th>
-    <th>Quantity</th>
-    <th>Edit</th>
-    <th>Delete</th>
-</tr>
+          <a href="{{ url_for('books') }}">Clear</a>
+        </form>
 
-{% for book in books %}
+        <div class="table-container">
+          <table class="books-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Book Name</th>
+                <th>Author</th>
+                <th>Category</th>
+                <th>Quantity</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
 
-<tr>
+            <tbody>
+              {% for book in books %}
 
-<td>{{ book[0] }}</td>
-<td>{{ book[1] }}</td>
-<td>{{ book[2] }}</td>
-<td>{{ book[3] }}</td>
-<td>{{ book[4] }}</td>
-<td>
-    <a href="/edit_book/{{ book[0] }}">Edit</a>
-</td>
+              <tr>
+                <td>{{ book[0] }}</td>
+                <td class="book-name">{{ book[1] }}</td>
+                <td>{{ book[2] }}</td>
+                <td>
+                  <span class="category-badge"> {{ book[3] }} </span>
+                </td>
+                <td>
+                  <span class="quantity-badge"> {{ book[4] }} </span>
+                </td>
+                <td class="book-actions">
+                  <a
+                    href="{{ url_for('edit_book', id=book[0]) }}"
+                    class="edit-btn"
+                  >
+                    Edit
+                  </a>
 
-<td>
-    <a href="{{ url_for('delete_book', id=book[0]) }}"
-   class="btn btn-danger">Delete</a>
-</td>
+                  <a
+                    href="{{ url_for('delete_book', id=book[0]) }}"
+                    class="delete-btn"
+                    onclick="return confirm('Are you sure you want to delete {{ book[1]|e }}?');"
+                  >
+                    Delete
+                  </a>
+                </td>
+              </tr>
 
-</tr>
+              {% else %}
 
-{% endfor %}
+              <tr>
+                <td colspan="6" class="empty-books">No books found.</td>
+              </tr>
 
-</table>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-<br>
-
-<center>
-<a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
-    Back to Dashboard
-</a>
-</center>
-
-</body>
+      <footer class="dashboard-footer">
+        LibraryHub © 2026. All rights reserved.
+      </footer>
+    </main>
+  </body>
 </html>

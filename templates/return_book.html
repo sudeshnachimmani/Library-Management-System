@@ -1,42 +1,123 @@
+```html
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Return Book</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Return Book | LibraryHub</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
 </head>
-<body>
 
-<h1>Return Book</h1>
+<body class="dashboard-page">
 
-<form method="POST">
+    <aside class="sidebar">
 
-    <label><b>Select Issued Book</b></label><br><br>
+        <div class="sidebar-logo">Library<span>Hub.</span></div>
 
-    <select name="issue_id" required>
-        {% for issue in issued_books %}
-        <option value="{{ issue[0] }}">
-            Issue ID: {{ issue[0] }} |
-            Student: {{ issue[1] }} |
-            Roll No: {{ issue[2] }} |
-            Book: {{ issue[3] }}
-        </option>
-        {% endfor %}
-    </select>
+        <p class="sidebar-label">MAIN MENU</p>
 
-    <br><br>
+        <nav class="sidebar-nav">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('books') }}">Manage Books</a>
+            <a href="{{ url_for('add_book') }}">Add Book</a>
+            <a href="{{ url_for('students') }}">Manage Students</a>
+            <a href="{{ url_for('add_student') }}">Add Student</a>
+            <a href="{{ url_for('issue_book') }}">Issue Book</a>
+            <a href="{{ url_for('return_book') }}" class="active">Return Book</a>
+        </nav>
 
-    <label><b>Return Date</b></label><br>
+        <div class="sidebar-bottom">
+            <a href="{{ url_for('logout') }}" class="logout-link">Logout</a>
+        </div>
 
-    <input type="date" name="return_date" required>
+    </aside>
 
-    <br><br>
+    <main class="dashboard-main">
 
-    <button type="submit">Return Book</button>
+        <header class="dashboard-header">
+            <div>
+                <p class="dashboard-subtitle">LIBRARY MANAGEMENT</p>
+                <h1>Return a Book</h1>
+            </div>
 
-</form>
+            <a href="{{ url_for('dashboard') }}" class="books-add-btn">
+                Dashboard
+            </a>
+        </header>
 
-<br>
+        <section class="add-book-section">
 
-<a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+            <div class="add-book-heading">
+                <h2>Return Book Information</h2>
+                <p>Select an issued book and enter its return date.</p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="alert-message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST" class="add-book-form">
+
+                <div class="form-group">
+                    <label for="issue_id">Select Issued Book</label>
+
+                    <select name="issue_id" id="issue_id" required>
+                        <option value="">Choose an issued book</option>
+
+                        {% for issue in issued_books %}
+                            <option value="{{ issue[0] }}">
+                                Issue ID: {{ issue[0] }} |
+                                Student: {{ issue[1] }} |
+                                Roll No: {{ issue[2] }} |
+                                Book: {{ issue[3] }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="return_date">Return Date</label>
+
+                    <input
+                        type="date"
+                        name="return_date"
+                        id="return_date"
+                        required
+                    >
+                </div>
+
+                <div class="form-actions">
+
+                    <button type="submit" class="submit-book-btn">
+                        Return Book
+                    </button>
+
+                    <a href="{{ url_for('dashboard') }}" class="cancel-book-btn">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            LibraryHub © 2026. All rights reserved.
+        </footer>
+
+    </main>
 
 </body>
 </html>
+```

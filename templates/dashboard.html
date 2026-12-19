@@ -1,34 +1,173 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Library Dashboard</title>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard | LibraryHub</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
 
-<body>
+  <body class="dashboard-page">
+    <aside class="sidebar">
+      <div class="sidebar-logo">Library<span>Hub.</span></div>
 
-<h1>Library Management System</h1>
+      <p class="sidebar-label">MAIN MENU</p>
 
-<h2>Welcome Admin!</h2>
+      <nav class="sidebar-nav">
+        <a href="{{ url_for('dashboard') }}" class="active">Dashboard</a>
+        <a href="{{ url_for('books') }}">Manage Books</a>
+        <a href="{{ url_for('add_book') }}">Add Book</a>
+        <a href="{{ url_for('students') }}">Manage Students</a>
+        <a href="{{ url_for('add_student') }}">Add Student</a>
+        <a href="{{ url_for('issue_book') }}">Issue Book</a>
+        <a href="{{ url_for('return_book') }}">Return Book</a>
+      </nav>
 
-<hr>
+      <div class="sidebar-bottom">
+        <a href="{{ url_for('logout') }}" class="logout-link">Logout</a>
+      </div>
+    </aside>
 
-<p>📚 Total Books: {{ total_books }}</p>
-<p>👨‍🎓 Total Students: {{ total_students }}</p>
-<p>📖 Issued Books: {{ issued_books }}</p>
-<p>📕 Available Books: {{ available_books }}</p>
+    <main class="dashboard-main">
+      <header class="dashboard-header">
+        <div>
+          <p class="dashboard-subtitle">LIBRARY MANAGEMENT</p>
+          <h1>Dashboard</h1>
+        </div>
 
-<br>
+        <div class="admin-profile">
+          <div class="admin-avatar">A</div>
+          <div>
+            <h3>Administrator</h3>
+            <p>Admin Account</p>
+          </div>
+        </div>
+      </header>
 
-<a href="/books">Manage Books</a><br>
-<a href="/add_book">Add Book</a><br>
-<a href="/students">Manage Students</a><br>
-<a href="/add_student">Add Student</a><br>
-<a href="/issue_book">Issue Book</a><br>
-<a href="/return_book">Return Book</a><br>
-<a href="/logout">Logout</a>
+      <section class="welcome-banner">
+        <div>
+          <p>WELCOME BACK</p>
+          <h2>Welcome Admin!</h2>
+          <span>Here's an overview of your library.</span>
+        </div>
 
+        <div class="welcome-icon">📚</div>
+      </section>
 
-</body>
+      <section class="stats-section">
+        <h2>Library Overview</h2>
+
+        <div class="stats-container">
+          <div class="stat-card">
+            <div class="stat-icon blue">📚</div>
+            <p>Total Books</p>
+            <h3>{{ total_books }}</h3>
+            <span>Books in the library</span>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon green">👨‍🎓</div>
+            <p>Total Students</p>
+            <h3>{{ total_students }}</h3>
+            <span>Registered students</span>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon orange">📖</div>
+            <p>Issued Books</p>
+            <h3>{{ issued_books }}</h3>
+            <span>Currently issued</span>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon purple">📕</div>
+            <p>Available Books</p>
+            <h3>{{ available_books or 0 }}</h3>
+            <span>Available copies</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="quick-actions">
+        <h2>Quick Actions</h2>
+
+        <div class="action-container">
+          <a href="{{ url_for('add_book') }}" class="action-card">
+            <span>➕</span>
+            <h3>Add New Book</h3>
+            <p>Add books to your library collection.</p>
+          </a>
+
+          <a href="{{ url_for('add_student') }}" class="action-card">
+            <span>👨‍🎓</span>
+            <h3>Register Student</h3>
+            <p>Add a new student record.</p>
+          </a>
+
+          <a href="{{ url_for('issue_book') }}" class="action-card">
+            <span>📖</span>
+            <h3>Issue a Book</h3>
+            <p>Issue books to registered students.</p>
+          </a>
+
+          <a href="{{ url_for('return_book') }}" class="action-card">
+            <span>↩️</span>
+            <h3>Return a Book</h3>
+            <p>Process returned library books.</p>
+          </a>
+        </div>
+      </section>
+
+      <section class="recent-activity">
+        <div class="section-heading">
+          <h2>Recent Library Activity</h2>
+          <p>Latest five book transactions</p>
+        </div>
+
+        {% if recent_activity %}
+
+        <div class="activity-table-wrapper">
+          <table class="activity-table">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Book</th>
+                <th>Issue Date</th>
+                <th>Return Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% for activity in recent_activity %}
+              <tr>
+                <td>{{ activity[0] }}</td>
+                <td>{{ activity[1] }}</td>
+                <td>{{ activity[2] }}</td>
+                <td>{{ activity[3] or '-' }}</td>
+                <td>
+                  <span class="activity-status {{ activity[4]|lower }}">
+                    {{ activity[4] }}
+                  </span>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        {% else %}
+        <p class="no-activity">No library activity available yet.</p>
+        {% endif %}
+      </section>
+
+      <footer class="dashboard-footer">
+        LibraryHub © 2026. All rights reserved.
+      </footer>
+    </main>
+  </body>
 </html>

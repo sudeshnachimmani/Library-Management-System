@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Library<span>Hub.</span></div>
+        <a href="#access" class="nav-link">Get Started</a>
+    </nav>
+
+    <main class="hero">
+        <div class="hero-content">
+            <p class="tagline">YOUR DIGITAL LIBRARY</p>
+            <h1>Discover a World<br>Beyond <span>Books.</span></h1>
+            <p class="description">
+                Explore books, manage your library and make
+                knowledge accessible with a smarter library experience.
+            </p>
+
+            <a href="#access" class="primary-btn">Explore Now →</a>
+        </div>
+
+        <div class="hero-image">
+            <div class="book-icon">📚</div>
+            <p>Read. Learn. Grow.</p>
+        </div>
+    </main>
+
+    <section class="access-section" id="access">
+        <p class="tagline">WELCOME TO LIBRARYHUB</p>
+        <h2>Choose Your Portal</h2>
+
+        <div class="portal-container">
+            <div class="portal-card">
+                <div class="portal-icon">👤</div>
+                <h3>User Portal</h3>
+                <p>Explore books and access your library account.</p>
+                <a href="#" class="portal-btn">User Login →</a>
+            </div>
+
+            <div class="portal-card">
+                <div class="portal-icon">🔐</div>
+                <h3>Admin Portal</h3>
+                <p>Manage books, students and library activities.</p>
+                <a href="{{ url_for('login') }}" class="portal-btn">Admin Login →</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 LibraryHub. All rights reserved.
+    </footer>
+
+</body>
+</html>
